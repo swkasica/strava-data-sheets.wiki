@@ -1,0 +1,1 @@
+You can replicate this system using your own Strava data without getting into the gritty parts of the Google Apps Script code.
