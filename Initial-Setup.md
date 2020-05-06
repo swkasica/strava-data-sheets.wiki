@@ -45,40 +45,51 @@ Click the "Version" drop down menu and select the latest version (the one with t
 
 ![](https://i.imgur.com/AMnG1k0.png)
 
-## Step 3: Setting up Strava
+## Step 3: Connect Google Apps Script and Strava
 
-You need to register your own Strava application to make this system work. Each application is free and it's less work than it seems. Strava has [instructions on this step](https://developers.strava.com/docs/getting-started/#account). When registering your application, use this guide to filling out these fields:
+This step will register a Strava API application and authorize your GAS script project to download data from Strava. The OAuth2 library we installed in step 2.3 handles the nitty-gritty aspects of this task, but you will need to perform three key steps: register a Strava API application, define the necessary project properties in the script project, and initiate the authorization "handshake."
+
+### Step 3.1: Register a Strava API application
+
+Each instance of this system requires its own dedicated Strava application. [Strava's API Agreement](https://www.strava.com/legal/api) allows one API application per Strava user account, which is free. If you already have an API application registered, then you may have to create another Strava account. When registering your application, use this guide to filling out these fields:
 
 * *Application Name*: Can be anything
-* *Category*: Can be anything
+* *Category*: Choose "Data Importer"
 * *Club*: Leave this field blank
 * *Website*: It must be `https://script.google.com`
 * *Application Description*: Can be anything
 * *Authorization Callback Domain*: It must be `script.google.com`
 
-Once your application is registered, note your Client Secret and Client ID.
+Follow Strava's <a href="https://developers.strava.com/docs/getting-started/#account" target="_blank">instructions on setting up your API application</a>. Once your application is registered, note your unique Client Secret and Client ID.
 
-![strava-application](https://i.imgur.com/QidFFJj.png)
+### Step 3.2: Set project properties
 
-### Step 4: Connecting Google Apps Script and Strava
+The script project needs to know a few key pieces of information about the Strava API application you just registered. This system stores instance-specific, private information as project script properties instead of hard-coded global variables within the source code or requiring individual config files. To set these required project properties, open up the project properties window, which is under "File" > "Project properties." 
 
-Now we have to tell the GAS script project to talk to Strava. 
+![project-properties](https://i.imgur.com/1OlEicE.png)
 
-**Step 4.1**: Open up the project properties, under "File" > "Project properties." Select the "Script properties" tab.
-
-![project-properties]()
-
-Click "+Add row" to define three property-value pairs. The property names must match below exactly and the values will be unique to you.
+Within this pop-up window, select the "Script properties" tab. Click the "+ Add row" link to define a new property-value pair. The property *names* must match below exactly and the *values* will be unique to you.
 
 * STRAVA_CLIENT_SECRET: The Client Secret from the Strava Application registered in step 3
 * STRAVA_CLIENT_ID: The Client ID from the Strava Application registered in the step 3
 * SHEET_ID: The unique Google Sheet ID we recorded in step 1.2
 
-**Step 4.2**: To 
+<img src="https://i.imgur.com/qYaVkAV.png" alt="project-properties-menu" width="600px">
 
-Select "authenticate" from the functions menu in the script project and press the play icon to the left.
+Save and return to the code editor view within your script project.
 
-1. A pop-up window titled Authorization required will appear. Click Review Permissions and choose your Google account. If you get a message that says "This app isn't verified" click "Show Advanced" and click "Go to My Strava Data (unsafe)."
+### Step 3.3: Perform the authorization handshake
 
-2. Grant the My Strava Data app see, edit, create, and delete permissions and connect to an external service.
+With all the necessary parameters set, perform the initial authorization handshake. First, select the `establishStravaConnection` function from the "Select function" dropdown on the toolbar. 
 
+![establish-strava-connection-function](https://i.imgur.com/fKVINGg.png)
+
+The function will execute, and a red error message will pop-up:
+
+> Error: Check Logger for authorization URL (line 463, file "Code") Dismiss
+
+This simply means you application is not yet authorized. If your system ever loses its connection to Strava, this error will be thrown in the future. To authorize, navigate to the authorization URL that was printed to the script project's logs. To view these logs, select "View" > "Logs" in the main menu. Next, copy and paste the long URL into a new browser window.
+
+<img src="https://i.imgur.com/t3woxaI.png" alt="auth-url" width="600px">
+
+Authorize your application, making sure that "View data about your public profile (required)" and "View data about your private activities" are both checked. You'll then be redirected to a page that says "Success!" Your script project can now "talk" to Strava to download activity data to your Google Sheet.
