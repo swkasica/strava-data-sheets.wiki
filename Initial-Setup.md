@@ -1,52 +1,60 @@
 You can replicate this system using your own Strava data without getting into the gritty parts of the Google Apps Script (GAS) code.
 
-## Step 1: Create the spreadsheet and script project
-The first step is to create a dedicated Google Sheet with an associated GAS script project.
+## Step 1: Create the infrastructure
+This system uses [Google Sheets](https://www.google.ca/sheets/about/), free online spreadsheets provided by Google, to store a copy of the user's Strava activity data. The GAS [script project](https://developers.google.com/apps-script/guides/projects) automatically populates this Google Sheet when new activities are added to Strava.
 
-**Step 1.1**: Create a new, blank Google Sheet for this project, don't choose any template.
+### Step 1.1: Create a Google Sheet
+The first step is to [create a new Google Sheet](https://docs.google.com/spreadsheets/u/0/) that will be dedicated to this system. Create a new, blank spreadsheet, and do not choose any template.
 
 ![create-blank-google-sheet-project](https://i.imgur.com/c71PBha.png)
 
-**Step 1.2**: Give the spreadsheet any title you want. Note the sheet ID located at the end of the URL, this string of letters and numbers is unique to every sheet and is located in the URL between the `d/` and the `/edit`. Copy-and-paste this ID in a text document for later.
+The name of the spreadsheet does not matter; title it anything you want, but note the Google Sheet ID located in the URL. This sequence of letters and numbers is unique to every Google Sheet and is located between the `d/` and the `/edit`. 
 
 ![sheet-id](https://i.imgur.com/YmWMFeX.png)
 
-In this example, the sheet id is: `1Nx2arM59N5kNRU4i8P6Kohip4DEhO4unyoAS0lHoJBE`
+For example, this sheet id is: `1Nx2arM59N5kNRU4i8P6Kohip4DEhO4unyoAS0lHoJBE`. Copy-and-paste this ID in a text document. You will need it again in Step 3.2. 
 
-**Step 1.3**: Open the script editor in the toolbar, under "Tools" > "Script editor."
+### Step 1.2: Create a script project
+Within your newly created Google Sheet, open the script editor in the toolbar, which under "Tools" > "Script editor."
 
 ![script-editor-menu](https://i.imgur.com/b9XC5jf.png)
 
-**Step 1.4**: Title the project the same name as your sheet and delete all the text in this `Code.gs` file.
+As with the spreadsheet, the name is not consequential, but for sanity's sake, give it the same name as the spreadsheet. 
 
 ![script-editor-menu](https://i.imgur.com/zrp6TAs.png)
 
-We've now created a spreadsheet to house Strava data and a script project to run everything.
+You have now created a spreadsheet to house Strava activity data and a script project to run everything.
 
-## Step 2: "Install" files and dependencies
-There's no gracefully way to install this project because of how Google Apps Script is setup. But I've tried to create a process that as painless as possible if you've never used Google Apps Script or even JavaScript before. In this step, we'll install project files and dependencies by copying and pasting [`Code.gs`](https://github.com/swkasica/strava-data/blob/master/Code.gs) into your script project and adding the [Oauth2 library for Google Apps Script](https://github.com/gsuitedevs/apps-script-oauth2).
+## Step 2: Install files and dependencies
+There's no gracefully way to install this project because of how Google Apps Script is setup. But, I have created a process that as painless as possible even if you have never used Google Apps Script before. In this step, we'll install project files and dependencies. All the code needed to run the system resides in [`Code.gs`](https://github.com/swkasica/strava-data/blob/master/Code.gs) and it is dependent upon one library, [Oauth2 library for Google Apps Script](https://github.com/gsuitedevs/apps-script-oauth2).
 
-**Step 2.1**: "Install" code by first copying the [raw code in `Code.gs`](https://raw.githubusercontent.com/swkasica/strava-data/master/Code.gs?token=AAWMHRQH6UXF2OV5GCJJREC6XHYII) to your clipboard by pressing `CTRL + A` on the keyboard to select all the text and `CTRL + C` to copy it. If you downloaded the source code, any code editor will work file. Don't use Microsoft Word or Google Docs. If you're getting the code straight from GitHub, you copy and paste the raw version of the file, which does not have any special formatting characters. Access the raw version by clicking the raw button when viewing individual file contents.
+### Step 2.1: Install source code
+First, delete any existing code within the `Code.gs` file in your newly created script project. Second, copy the [raw code in the `Code.gs` file within this repo](https://raw.githubusercontent.com/swkasica/strava-data/master/Code.gs?token=AAWMHRQH6UXF2OV5GCJJREC6XHYII). The raw version will not have any hidden formatting characters in the file. Access the raw version by clicking the raw button when viewing individual file contents.
 
 ![GitHub view raw file](https://i.imgur.com/HzH4GjC.png)
 
-![](https://i.imgur.com/pJgOfec.png)
+The version you copy from will look similar to below. Copy this all of file's contents to your clipboard by pressing `CTRL + A` to select all text and `CTRL + C` to copy it. 
 
-**Step 2.2**: Back in your script project, paste the text directly into the `Code.gs` file. 
+![raw-code-gs-file](https://i.imgur.com/pJgOfec.png)
+
+**Installing from the release**: Instead of getting the code straight from GitHub, you could download the latest release. In this case, just copy-and-paste the contents in `Code.gs` from any text editor used for programming. Do not use a word process application such as Microsoft Word.
+
+Back in your script project, paste the text directly into the `Code.gs` file.
 
 ![script project code.gs](https://i.imgur.com/dMeIYqr.png)
 
-**Step 2.3**: This project only uses one dependency, the Oauth2 library developed by Google for Google Apps Script projects. This library performs all the "handshaking" necessary to securely get your data from Strava to Google Sheets. 
-To load libraries, navigate to "Resources" > "libraries..." to load libraries into Google Apps Script. Load this specific library by pasting its unique library ID: `1B7FSrk5Zi6L1rSxxTDgDEUsPzlukDsi4KGuTMorsTQHhGBzBkMun4iDF`.
+### Step 2.2: Install dependencies
+This project only uses one dependency, the [Oauth2 library](https://github.com/gsuitedevs/apps-script-oauth2) developed by Google for Google Apps Script projects. This library performs all the "handshaking" necessary to securely fetch your data from Strava. To load this library, navigate to "Resources" > "libraries..." in your script project. Load this specific library by pasting its unique library ID: `1B7FSrk5Zi6L1rSxxTDgDEUsPzlukDsi4KGuTMorsTQHhGBzBkMun4iDF`.
 
 ![click on libraries](https://i.imgur.com/E3Jw46V.png)
 
-Click the "Version" drop down menu and select the latest version (the one with the highest number). Click "Add." We've now installed all the required code files and library dependencies.
+Click the "Version" drop down menu and select the latest version (the one with the highest number). Finish loading this library by clicking "Add" button and then "Save." 
 
-![](https://i.imgur.com/AMnG1k0.png)
+![add-library-thing](https://i.imgur.com/AMnG1k0.png)
+
+We've now installed all the required code files and library dependencies.
 
 ## Step 3: Connect Google Apps Script and Strava
-
 This step will register a Strava API application and authorize your GAS script project to download data from Strava. The OAuth2 library we installed in step 2.3 handles the nitty-gritty aspects of this task, but you will need to perform three key steps: register a Strava API application, define the necessary project properties in the script project, and initiate the authorization "handshake."
 
 ### Step 3.1: Register a Strava API application
