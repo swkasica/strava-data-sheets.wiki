@@ -43,7 +43,7 @@ Back in your script project, paste the text directly into the `Code.gs` file.
 
 ![script project code.gs](https://i.imgur.com/dMeIYqr.png)
 
-### Step 2.2: Install dependencies
+### Step 2.2: Install libraries
 This project only uses one dependency, the [Oauth2 library](https://github.com/gsuitedevs/apps-script-oauth2) developed by Google for Google Apps Script projects. This library performs all the "handshaking" necessary to securely fetch your data from Strava. To load this library, navigate to "Resources" > "libraries..." in your script project. Load this specific library by pasting its unique library ID: `1B7FSrk5Zi6L1rSxxTDgDEUsPzlukDsi4KGuTMorsTQHhGBzBkMun4iDF`.
 
 ![click on libraries](https://i.imgur.com/E3Jw46V.png)
@@ -52,7 +52,13 @@ Click the "Version" drop down menu and select the latest version (the one with t
 
 ![add-library-thing](https://i.imgur.com/AMnG1k0.png)
 
-We've now installed all the required code files and library dependencies.
+### Step 2.3: Enable Advanced Google Services
+
+One last thing to enable is the Google Sheets API, which allows your script project to modify your google sheet. Under "Resources" in the main menu of the script project editor, select "Advanced Google services..." Scroll down the list until you see "Google Sheets API" and switch it to "on."
+
+![google-sheets-api](https://i.imgur.com/lXYQ9kt.png)
+
+We've now installed all the required code files, libraries, and dependencies.
 
 ## Step 3: Connect Google Apps Script and Strava
 This step will register a Strava API application and authorize your GAS script project to download data from Strava. The OAuth2 library we installed in step 2.3 handles the nitty-gritty aspects of this task, but you will need to perform three key steps: register a Strava API application, define the necessary project properties in the script project, and initiate the authorization "handshake."
