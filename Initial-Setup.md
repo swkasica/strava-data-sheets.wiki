@@ -39,7 +39,25 @@ First, delete any existing code within the `Code.gs` file in your newly created 
 
 The version you copy will look similar to below. Copy this all of file's contents to your clipboard by pressing `CTRL + A` to select all text and `CTRL + C` to copy it.
 
-![raw-code-gs-file](https://i.imgur.com/pJgOfec.png)
+```
+//
+// Activity_.gs
+// ===================================================================================================================
+// A class for representing Strava Activities as rows in the spreadsheet
+//
+
+var Activity_ = function(activity) {
+  // Initialization expects an object with the following properties:
+  //   - start_date_local
+  //   - type
+  //   - distance
+  //   - elapsed_time
+  //   - moving_time
+  //   - total_elevation_gain
+  //   - id
+  //   - workout_type
+  //   - commute
+```
 
 Back in your script project, paste the text directly into the `Code.gs` file.
 
@@ -94,7 +112,7 @@ Save and return to the code editor view within your script project.
 ### Step 3.3: Perform the authorization handshake
 With all the necessary parameters set, perform the initial authorization handshake. First, select the `establishStravaConnection` function from the "Select function" dropdown on the toolbar. 
 
-![establish-strava-connection-function](https://i.imgur.com/fKVINGg.png)
+![establish-strava-connection-function](https://i.imgur.com/CLy0ytH.png)
 
 The function will execute, and a red error message will appear:
 
