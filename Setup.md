@@ -1,8 +1,8 @@
 This guide will walk you through replicating this data repo with your own Google Sheet using your own Strava data. You should be able to setup everything without getting into the gritty parts of the Google Apps Script (GAS) code. This initial setup is accomplish in three high-level steps:
 
-1. [Setup the infrastructure](#setup-the-infrastructure)
-2. [Install files and dependencies](#install-files-and-dependencies)
-3. [Connect Google Apps Script and Strava](#connect-google-apps-script-and-strava)
+1. [Setup the infrastructure](#step-1-setup-the-infrastructure)
+2. [Install files and dependencies](#step-2-install-files-and-dependencies)
+3. [Connect Google Apps Script and Strava](#step-3-connect-google-apps-script-and-strava)
 
 ## Step 1: Setup the infrastructure
 This data repo uses [Google Sheets](https://www.google.ca/sheets/about/), free online spreadsheets provided by Google, to store a copy of Strava activity data. The GAS [script project](https://developers.google.com/apps-script/guides/projects) automatically populates this Google Sheet when new activities are added to Strava.
