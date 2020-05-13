@@ -105,3 +105,7 @@ This is fine! It simply means you application is not yet authorized. If your dat
 <img src="https://i.imgur.com/t3woxaI.png" alt="auth-url" width="600px">
 
 Authorize your application, making sure that "View data about your public profile (required)" and "View data about your private activities" are both checked. You'll then be redirected to a page that says "Success!" Your script project can now "talk" to Strava to download activity data to your Google Sheet.
+
+***
+
+You've now finished setting up your data repo! 
