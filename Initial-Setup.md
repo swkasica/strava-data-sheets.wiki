@@ -35,7 +35,7 @@ There's no gracefully way to install this project because of how this Google App
 ### Step 2.1: Install source code
 First, delete any existing code within the `Code.gs` file in your newly created script project. Second, copy the [raw code in the `Code.gs` file within this repo](https://raw.githubusercontent.com/swkasica/strava-data/master/Code.gs?token=AAWMHRQH6UXF2OV5GCJJREC6XHYII). The raw version will not have any hidden formatting characters in the file. Access the raw version by clicking the raw button when viewing individual file contents.
 
-![GitHub view raw file](https://i.imgur.com/HzH4GjC.png)
+![GitHub view raw file](https://i.imgur.com/wqBghxb.png)
 
 The version you copy will look similar to below. Copy this all of file's contents to your clipboard by pressing `CTRL + A` to select all text and `CTRL + C` to copy it.
 
