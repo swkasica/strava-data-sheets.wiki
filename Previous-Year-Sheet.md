@@ -1,0 +1,1 @@
+This tutorial walk you through setting up a sheet that will automatically maintain a copy of your last 12-months of Strava activities.
