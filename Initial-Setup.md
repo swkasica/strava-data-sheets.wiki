@@ -112,7 +112,7 @@ Save and return to the code editor view within your script project.
 ### Step 3.3: Perform the authorization handshake
 With all the necessary parameters set, perform the initial authorization handshake. First, select the `establishStravaConnection` function from the "Select function" dropdown on the toolbar. 
 
-![establish-strava-connection-function](https://i.imgur.com/CLy0ytH.png)
+![establish-strava-connection-function](https://i.imgur.com/sep0C3X.png)
 
 The function will execute, and a red error message will appear:
 
